@@ -1,0 +1,17 @@
+<!--
+  Durnek Launcher
+  Copyright (c) 2026 Durnek Technologies LLC
+  SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Durnek-Commercial
+-->
+<Application x:Class="Durnek.Launcher.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/LauncherStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

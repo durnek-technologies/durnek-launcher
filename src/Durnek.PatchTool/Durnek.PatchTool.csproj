@@ -1,0 +1,17 @@
+<!--
+  Durnek.PatchTool - command-line tool that turns a build folder into a release the launcher
+  can download (manifest.json + chunks/ + files/), creates signing keys and checks releases.
+  Usage and examples: docs/patch-tool.md (XML comments cannot contain double dashes, so commands are not repeated here).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Durnek.PatchTool</RootNamespace>
+    <AssemblyName>durnek-patch</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Durnek.Launcher.Core\Durnek.Launcher.Core.csproj" />
+  </ItemGroup>
+</Project>

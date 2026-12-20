@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-20T00:00:00.000Z",
+  "extensions": [
+    {
+      "id": "ext-clear-cache",
+      "label": "Clear Cache",
+      "description": "Empties the local cache folder. It is rebuilt on the next start; saves are not touched.",
+      "placement": "dock_button",
+      "enabled": true,
+      "action": { "type": "clear_folder", "target": "cache/", "confirmPrompt": "Clear the local cache? It will be rebuilt next time." }
+    },
+    {
+      "id": "ext-safe-mode",
+      "label": "Safe Mode",
+      "description": "Starts the game with --durnek-flag=safe_mode until switched off.",
+      "placement": "dock_button",
+      "enabled": true,
+      "action": { "type": "toggle_flag", "target": "safe_mode" }
+    },
+    {
+      "id": "ext-support",
+      "label": "Support",
+      "description": "Opens the support page in your browser.",
+      "placement": "header_tab",
+      "enabled": true,
+      "action": { "type": "open_url", "target": "https://example.com/support" }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "example-game",
+  "name": "My Game",
+  "tagline": "Your world, always up to date. Press Play when you're ready.",
+  "monogram": "MG",
+  "versionLabel": "Build 1.0.0",
+  "style": "game",
+  "backgroundImage": "/images/background.jpg",
+  "accentColor": "#E5AC4A",
+  "backgroundColor": "#101319",
+  "surfaceColor": "#181C24",
+  "textColor": "#EEF1F6",
+  "mutedTextColor": "#9AA4B2",
+  "borderRadius": 8,
+  "surfaceOpacity": 0.86,
+  "scrimOpacity": 0.55,
+  "backgroundBlur": 0,
+  "fontPairing": "barlow",
+  "buttonStyle": "beveled",
+  "playButtonLabel": "Play",
+  "shellSize": "classic",
+  "newsPlacement": "bottom",
+  "playAlignment": "right",
+  "chromeStyle": "minimal",
+  "layoutStyle": "tactical-hub",
+  "borderStyle": "hairline",
+  "sidebarLayout": "right",
+  "sidebarWidgets": { "servers": true, "account": true, "patchNotes": false, "community": true },
+  "windowHeightMode": "standard",
+  "safetyConfig": { "protectedPaths": [ "saves/" ], "verifyEd25519": false, "rollbackOnFailure": true },
+  "showPatchNotesTicker": true,
+  "showChannelSelector": true,
+  "links": [
+    { "id": "l1", "label": "Patch Notes", "url": "https://example.com/notes" },
+    { "id": "l2", "label": "Discord", "url": "https://example.com/discord" },
+    { "id": "l3", "label": "Wiki", "url": "", "soon": true }
+  ],
+  "news": [
+    { "id": "n1", "date": "20 Dec", "title": "Winter update is live", "summary": "New maps, balance changes and a smaller download thanks to chunked patching." },
+    { "id": "n2", "date": "12 Dec", "title": "Community server weekend", "summary": "Join the event on our own servers this Saturday." },
+    { "id": "n3", "date": "02 Dec", "title": "Beta channel open", "summary": "Switch to Beta in the top bar to try new features early." }
+  ]
+}

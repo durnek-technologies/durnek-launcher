@@ -1,0 +1,17 @@
+<!--
+  Durnek.Launcher.Core - everything the launcher does that is not UI:
+  configuration, theme and extension loading, patch manifests, patching,
+  self-update, licence checks and status checks. No third-party dependencies.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Durnek.Launcher.Core</RootNamespace>
+    <AssemblyName>Durnek.Launcher.Core</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Durnek.Launcher.Tests" />
+  </ItemGroup>
+</Project>

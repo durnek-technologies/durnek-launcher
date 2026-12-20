@@ -1,0 +1,32 @@
+<!--
+  Durnek.Launcher - the Windows launcher app (WPF).
+  All logic lives in Durnek.Launcher.Core; this project is the window and its wiring.
+  Publish a single-file exe with:
+    dotnet publish src/Durnek.Launcher -c Release -p:PublishProfile=SingleFile
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Durnek.Launcher</RootNamespace>
+    <!-- Rename the exe for your product here, or rename the published file; the self-updater uses whatever name is running. -->
+    <AssemblyName>DurnekLauncher</AssemblyName>
+    <ApplicationIcon>Assets\durnek.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Durnek.Launcher.Core\Durnek.Launcher.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\*.ttf" />
+    <Resource Include="Assets\durnek.ico" />
+  </ItemGroup>
+
+  <!-- Example config next to the exe so a fresh build starts with something to show. -->
+  <ItemGroup>
+    <None Include="..\..\examples\config\**\*" LinkBase="config" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

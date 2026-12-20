@@ -1,0 +1,46 @@
+{
+  "schema": "durnek.manifest.v1",
+  "version": "1.0.0",
+  "release": 1,
+  "channel": "stable",
+  "generatedAt": "2026-12-20T22:02:33Z",
+  "files": [
+    {
+      "path": "Data/assets.pak",
+      "sizeBytes": 3145728,
+      "sha256": "72a355ec11fc3f9a069d96028b06cfe2d2e5b79130d6c5448b7baa03f13d6a9d",
+      "chunks": [
+        {
+          "sha256": "e8bdccc13614a27fd94d00c7a3f1a3a209926125e327db6136c8dc14ba2cbbdb",
+          "sizeBytes": 1127753
+        },
+        {
+          "sha256": "c65e479dce643bf99dccea74044f5c537a2719434d3d4e82c8a8af2394784f52",
+          "sizeBytes": 1325812
+        },
+        {
+          "sha256": "c9f2a9ba5d434a628267a08f1e7dc2ea32595062a61f3b85fef84db30ac7fc49",
+          "sizeBytes": 459684
+        },
+        {
+          "sha256": "2ac5e3935029fdf51cd4832f52694c3fb678e01d943f3a131d9d5e20c22725b2",
+          "sizeBytes": 232479
+        }
+      ],
+      "isChunked": true
+    },
+    {
+      "path": "default-settings.ini",
+      "sizeBytes": 35,
+      "sha256": "3ddeced1b6006619675c19a607a2bc71c40fb527dab690dc0f160c695b90f82e",
+      "isChunked": false
+    },
+    {
+      "path": "README.txt",
+      "sizeBytes": 110,
+      "sha256": "b7f44842561cbe3fc81dd6e47bd18b7ca0f3e8f868a6a95dd859bab6c93b46a9",
+      "isChunked": false
+    }
+  ],
+  "totalBytes": 3145873
+}

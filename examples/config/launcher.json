@@ -1,0 +1,53 @@
+{
+  // Durnek Launcher settings. Comments are allowed in this file.
+  // Full reference: docs/configuration.md
+
+  "productName": "My Game",
+
+  // Where releases come from. A local folder works for testing:
+  //   "manifestUrl": "../../examples/patch-server/manifest.json"
+  // For players, point it at your CDN, e.g. https://cdn.example.com/my-game/stable/manifest.json
+  "manifestUrl": "https://cdn.example.com/my-game/stable/manifest.json",
+
+  // Optional channels, shown when the theme has "showChannelSelector": true.
+  "channels": {
+    "stable": "https://cdn.example.com/my-game/stable/manifest.json",
+    "beta": "https://cdn.example.com/my-game/beta/manifest.json"
+  },
+  "defaultChannel": "stable",
+
+  // Optional signing. Create a key pair with: durnek-patch keygen keys
+  // and paste public-key.txt here. Leave empty to skip signature checks
+  // (files are still SHA-256 checked either way).
+  "manifestPublicKey": "",
+  "requireSignedManifest": false,
+
+  // Install into the launcher's folder ("") or a subfolder such as "game".
+  "installDirectory": "",
+
+  "launch": {
+    "path": "MyGame.exe",
+    "arguments": "",
+    "workingDirectory": "",
+    "closeLauncherOnLaunch": true,
+    "passFlagsAsArguments": true
+  },
+
+  "selfUpdate": true,
+  "askBeforeDownload": true,
+  "rollbackOnFailure": true,
+  "protectedPaths": [ "saves/", "settings.ini" ],
+  "maxParallelDownloads": 6,
+
+  // Status lights in the sidebar (game style only). "$manifest" = the update server.
+  "statusChecks": [
+    { "label": "Update server", "type": "http", "target": "$manifest" },
+    { "label": "Game server", "type": "tcp", "target": "play.example.com:7777" }
+  ],
+
+  "license": {
+    "verify": true,
+    "verifyUrl": "https://launcher.mydurnek.com/api/license/verify",
+    "offlineGraceDays": 30
+  }
+}

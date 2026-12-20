@@ -1,0 +1,35 @@
+{
+  "id": "example-business",
+  "name": "Northline Desk",
+  "tagline": "Your team's workspace app, kept up to date automatically.",
+  "monogram": "ND",
+  "versionLabel": "Version 3.2.0",
+  "style": "business",
+  "backgroundImage": "/images/background.jpg",
+  "accentColor": "#5AA2E6",
+  "backgroundColor": "#0F1418",
+  "surfaceColor": "#172028",
+  "textColor": "#EEF3F8",
+  "mutedTextColor": "#97A6B4",
+  "borderRadius": 10,
+  "surfaceOpacity": 0.92,
+  "scrimOpacity": 0.8,
+  "backgroundBlur": 8,
+  "fontPairing": "manrope",
+  "buttonStyle": "solid",
+  "playButtonLabel": "Open",
+  "shellSize": "compact",
+  "newsPlacement": "right",
+  "playAlignment": "right",
+  "chromeStyle": "minimal",
+  "showPatchNotesTicker": false,
+  "showChannelSelector": false,
+  "links": [
+    { "id": "b1", "label": "Help", "url": "https://example.com/help" },
+    { "id": "b2", "label": "Release notes", "url": "https://example.com/releases" }
+  ],
+  "news": [
+    { "id": "r1", "date": "18 Dec", "title": "3.2.0", "summary": "Faster search and a new export option." },
+    { "id": "r2", "date": "02 Dec", "title": "3.1.4", "summary": "Fixes for printing on some networks." }
+  ]
+}
