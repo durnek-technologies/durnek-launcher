@@ -26,6 +26,13 @@ public sealed class LicenseFile
     public string IssuedAt { get; set; } = "";
     /// <summary>Link to the terms.</summary>
     public string Terms { get; set; } = "";
+    /// <summary>
+    /// "free" (free export: AGPL-3.0, the launcher shows a "Powered by Durnek" badge) or
+    /// "commercial" ($49 export: no badge). Files from before tiers existed have none and were all paid.
+    /// </summary>
+    public string? Tier { get; set; }
+    /// <summary>True when the file claims the commercial tier (or predates tiers).</summary>
+    public bool ClaimsCommercial => Tier is null || string.Equals(Tier, "commercial", StringComparison.OrdinalIgnoreCase);
     /// <summary>HMAC-SHA256 hex signature from the website.</summary>
     public string Signature { get; set; } = "";
 }
@@ -52,12 +59,22 @@ public enum LicenseState
 /// <param name="License">The licence file, when there is one.</param>
 public sealed record LicenseStatus(LicenseState State, LicenseFile? License)
 {
-    /// <summary>True when the commercial licence applies.</summary>
-    public bool IsCommercial => State is LicenseState.Valid or LicenseState.ValidOffline;
+    /// <summary>
+    /// True when a commercial licence was confirmed (online, or recently and now offline), or when the
+    /// owner switched checking off and the file claims the commercial tier.
+    /// </summary>
+    public bool IsCommercial => License?.ClaimsCommercial == true
+        && State is LicenseState.Valid or LicenseState.ValidOffline or LicenseState.NotChecked;
+
+    /// <summary>
+    /// Free exports and unconfirmed licences show a small "Powered by Durnek" badge. It never blocks anything.
+    /// </summary>
+    public bool ShowPoweredByBadge => !IsCommercial;
 
     /// <summary>Short text for the UI.</summary>
     public string Describe() => State switch
     {
+        LicenseState.Valid or LicenseState.ValidOffline when License?.ClaimsCommercial != true => "Free licence (AGPL-3.0)",
         LicenseState.Valid => $"Commercial licence - {License?.Licensee}",
         LicenseState.ValidOffline => $"Commercial licence (offline) - {License?.Licensee}",
         LicenseState.Unverified => "Licence not verified yet (offline)",
@@ -114,7 +131,10 @@ public sealed class LicenseVerifier(HttpClient httpClient, string verifyUrl, str
             if ((int)response.StatusCode >= 500)
                 return FromCache(license, fingerprint);
 
+            // The server confirms the tier too; a file edited to claim "commercial" fails the signature.
             bool valid = answer?.Valid == true;
+            if (valid && answer!.Tier is { } tier)
+                license.Tier = tier;
             SaveCache(new CacheEntry(fingerprint, valid, DateTime.UtcNow));
             return new LicenseStatus(valid ? LicenseState.Valid : LicenseState.Invalid, license);
         }
@@ -159,12 +179,13 @@ public sealed class LicenseVerifier(HttpClient httpClient, string verifyUrl, str
         [property: JsonPropertyName("licensee")] string Licensee,
         [property: JsonPropertyName("issuedAt")] string IssuedAt,
         [property: JsonPropertyName("terms")] string Terms,
-        [property: JsonPropertyName("signature")] string Signature)
+        [property: JsonPropertyName("signature")] string Signature,
+        [property: JsonPropertyName("tier"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Tier)
     {
-        public VerifyRequest(LicenseFile file) : this(file.LicenseId, file.Product, file.Licensee, file.IssuedAt, file.Terms, file.Signature) { }
+        public VerifyRequest(LicenseFile file) : this(file.LicenseId, file.Product, file.Licensee, file.IssuedAt, file.Terms, file.Signature, file.Tier) { }
     }
 
-    private sealed record VerifyResponse([property: JsonPropertyName("valid")] bool Valid);
+    private sealed record VerifyResponse([property: JsonPropertyName("valid")] bool Valid, [property: JsonPropertyName("tier")] string? Tier);
 
     internal sealed record CacheEntry(string Fingerprint, bool Valid, DateTime CheckedAtUtc);
 }

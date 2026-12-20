@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | `Configuration/` | `LauncherConfig`, `LauncherTheme` + `ThemeValidator`, `ExtensionManifest` + `ExtensionValidator`, `ConfigBundle` | Read the `config` folder. Theme and extension rules mirror the website's `themeSchema.ts` and `extensionsSchema.ts`. |
 | `Patching/` | `PatchManifest` + `ManifestParser`, `ManifestSignature`, `Hashing`, `Chunker`, `PatchSource`, `PatchState`, `PatchEngine`, `SelfUpdater`, `ReleaseBuilder` | Releases: build, sign, download, verify, install. |
-| `Licensing/` | `LicenseVerifier` | Confirms `durnek-license.json` with launcher.mydurnek.com. |
+| `Licensing/` | `LicenseVerifier` | Confirms `durnek-license.json` (tier `free` or `commercial`) with launcher.mydurnek.com; decides whether the "Powered by Durnek" badge shows. |
 | `Status/` | `StatusChecker` | HTTP/TCP checks for the server status card. |
 | `Extensions/` | `ExtensionRunner` | Runs extension buttons safely. |
 | `Util/` | `Json`, `SafePath`, `ByteFormat` | Shared helpers. |

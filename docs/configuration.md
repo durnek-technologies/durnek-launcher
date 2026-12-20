@@ -35,7 +35,7 @@ file means "no updates, nothing to start". A working example: [examples/config/l
 | `protectedPaths` | `[]` | Paths never written or removed, e.g. `["saves/", "settings.ini"]`. Added to the theme's `safetyConfig.protectedPaths`. |
 | `statusChecks` | `[]` | Status card rows (game style): `{ "label", "type": "http" \| "tcp", "target" }`. `target` is a URL, `host:port`, or `"$manifest"` for the update server. |
 | `maxParallelDownloads` | `6` | 1–16. |
-| `license.verify` | `true` | Confirm `durnek-license.json` online at start-up. |
+| `license.verify` | `true` | Confirm `durnek-license.json` online at start-up. A confirmed `commercial` licence hides the small "Powered by Durnek" badge; free exports, unconfirmed licences and no licence file show it. |
 | `license.verifyUrl` | `https://launcher.mydurnek.com/api/license/verify` | Endpoint that answers `{ "valid": true \| false }`. |
 | `license.offlineGraceDays` | `30` | How long a confirmed licence is trusted offline. |
 

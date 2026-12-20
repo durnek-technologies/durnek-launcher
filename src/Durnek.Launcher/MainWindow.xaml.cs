@@ -291,6 +291,8 @@ public partial class MainWindow : Window, IExtensionHost
         await RunUpdateAsync(fullCheck: false);
     }
 
+    private void PoweredByBadge_Click(object sender, MouseButtonEventArgs e) => OpenLink("https://launcher.mydurnek.com");
+
     private void Header_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.ButtonState == MouseButtonState.Pressed)
@@ -418,6 +420,7 @@ public partial class MainWindow : Window, IExtensionHost
             Path.Combine(_bundle.InstallDirectory, SafePath.DataFolderName, "license-check.json"), settings.OfflineGraceDays);
 
         LicenseStatus status = await verifier.CheckAsync(_bundle.LicensePath, settings.Verify);
+        PoweredByBadge.Visibility = status.ShowPoweredByBadge ? Visibility.Visible : Visibility.Collapsed;
         _licenseText.Text = _bundle.Theme.IsBusinessStyle
             ? $"{_bundle.Theme.Name} {_bundle.Theme.VersionLabel}\n{status.Describe()}"
             : status.Describe();

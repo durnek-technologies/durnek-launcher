@@ -147,12 +147,37 @@ public sealed class ConfigTests : IDisposable
         Assert.Equal(LicenseState.Invalid, (await rejecting.CheckAsync(WriteLicense(), true)).State);
     }
 
-    private string WriteLicense()
+    [Fact]
+    public async Task License_Tier_DecidesThePoweredByBadge()
+    {
+        string cache = Path.Combine(_root, "license-check.json");
+
+        // Free export: valid, but the badge stays.
+        LicenseVerifier free = new(new HttpClient(new FakeHandler(HttpStatusCode.OK, """{"valid":true,"tier":"free"}""")), "https://example.test/verify", cache, 30);
+        LicenseStatus freeStatus = await free.CheckAsync(WriteLicense("free"), true);
+        Assert.Equal(LicenseState.Valid, freeStatus.State);
+        Assert.False(freeStatus.IsCommercial);
+        Assert.True(freeStatus.ShowPoweredByBadge);
+
+        // Commercial export: no badge, also offline within the grace period.
+        LicenseVerifier paid = new(new HttpClient(new FakeHandler(HttpStatusCode.OK, """{"valid":true,"tier":"commercial"}""")), "https://example.test/verify", cache, 30);
+        string commercialPath = WriteLicense("commercial");
+        Assert.False((await paid.CheckAsync(commercialPath, true)).ShowPoweredByBadge);
+        LicenseVerifier offline = new(new HttpClient(new FakeHandler(null, "")), "https://example.test/verify", cache, 30);
+        Assert.False((await offline.CheckAsync(commercialPath, true)).ShowPoweredByBadge);
+
+        // No licence file, or never confirmed: badge.
+        Assert.True((await offline.CheckAsync(Path.Combine(_root, "missing.json"), true)).ShowPoweredByBadge);
+        File.Delete(cache);
+        Assert.True((await offline.CheckAsync(commercialPath, true)).ShowPoweredByBadge);
+    }
+
+    private string WriteLicense(string? tier = null)
     {
         string path = Path.Combine(_root, "durnek-license.json");
-        File.WriteAllText(path, """
+        File.WriteAllText(path, $$"""
             { "licenseId": "lic_123", "product": "Durnek Launcher Designer + Launcher Export", "licensee": "dev@example.com",
-              "issuedAt": "2026-12-20T00:00:00.000Z", "terms": "https://launcher.mydurnek.com/terms", "signature": "abc123" }
+              "issuedAt": "2026-12-20T00:00:00.000Z", "terms": "https://launcher.mydurnek.com/terms", "signature": "abc123"{{(tier is null ? "" : $", \"tier\": \"{tier}\"")}} }
             """);
         return path;
     }

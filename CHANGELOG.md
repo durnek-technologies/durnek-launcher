@@ -4,6 +4,14 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Free tier: launchers without a confirmed commercial licence show a small "Powered by Durnek"
+  badge (links to launcher.mydurnek.com, never blocks anything). The licence file and the verify
+  endpoint now carry a signed `tier` (`free` or `commercial`); older files without a tier count as
+  commercial.
+
 ## [1.0.0] - 2026-12-20
 
 First standalone release as Durnek Launcher, rewritten from an earlier single-game launcher.

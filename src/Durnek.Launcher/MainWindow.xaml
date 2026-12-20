@@ -134,6 +134,13 @@
                     </Grid>
                 </Border>
 
+                <!-- Free exports show this small badge; a confirmed commercial licence hides it. It never blocks anything. -->
+                <TextBlock x:Name="PoweredByBadge" Grid.Row="3" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                           Margin="0,0,6,-14" FontSize="10" Foreground="{DynamicResource MutedBrush}" Opacity="0.8" Cursor="Hand"
+                           ToolTip="launcher.mydurnek.com" MouseLeftButtonUp="PoweredByBadge_Click">
+                    <Run Text="Powered by"/> <Run Text="Durnek" FontWeight="SemiBold"/>
+                </TextBlock>
+
                 <!-- The main button is moved into the left or right slot (or below the hero when centered) by ThemeApplier -->
                 <Button x:Name="PlayButton" Grid.Row="3" Visibility="Collapsed" Style="{StaticResource PrimarySolid}" Content="Launch" Click="PlayButton_Click"/>
             </Grid>

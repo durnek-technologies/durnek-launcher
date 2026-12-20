@@ -8,6 +8,9 @@ what changed.
 Design the look at **[launcher.mydurnek.com](https://launcher.mydurnek.com)**, drop the exported
 files into the `config` folder, point it at a folder on any web host, and ship it.
 
+**Free to design and ship.** Free launchers show a small "Powered by Durnek" badge. A one-time
+$49 export removes the badge and gives you a commercial licence.
+
 | Game style | Business style |
 | --- | --- |
 | Hero art, news cards, server status, community links, Play button | Name, version, release notes and one Open button |
@@ -73,7 +76,7 @@ To try it without a web host, set `"manifestUrl"` to the full path of
 | --- | --- |
 | `launcher-theme.json` | Colors, fonts, layout, background, links, news, game or business style. |
 | `extensions.json` | Extra buttons, checked again against the same safety rules. |
-| `durnek-license.json` | Confirmed online at `/api/license/verify`; shown in the licence card. Never blocks the launcher. |
+| `durnek-license.json` | Confirmed online at `/api/license/verify`. Tier `free` (or no file) shows the "Powered by Durnek" badge; a confirmed `commercial` licence hides it. Never blocks the launcher. |
 | `README.txt` | Instructions for you; not read by the launcher. |
 
 Your own settings (update URL, what to start, signing key, servers) live in `config/launcher.json`,
@@ -104,10 +107,11 @@ docs/                      architecture, formats, building, hosting
 
 Durnek Launcher is dual-licensed:
 
-- **[GNU AGPL-3.0](LICENSE)** for everyone, or
+- **[GNU AGPL-3.0](LICENSE)** for everyone — free, including free exports from the designer
+  (these show a small "Powered by Durnek" badge), or
 - **[Commercial licence](COMMERCIAL-LICENSE.md)** for buyers of the $49 Designer + Launcher Export
-  at launcher.mydurnek.com, which lets you ship it in closed-source products without the AGPL
-  obligations.
+  at launcher.mydurnek.com: no badge, and you can ship it in closed-source products without the
+  AGPL obligations.
 
 Copyright (c) 2026 Durnek Technologies LLC. Third-party notices: [NOTICE.md](NOTICE.md).
 
