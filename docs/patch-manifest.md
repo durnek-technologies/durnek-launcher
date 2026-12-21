@@ -51,6 +51,9 @@ content, so inserting or removing bytes only changes the chunks around the edit.
 not need to know the algorithm: it only follows the chunk list. You can therefore change chunk sizes
 between releases; you'll just reuse fewer chunks that time.
 
+Compressed or encrypted archives defeat chunk reuse: see
+[Getting the smallest updates](patch-tool.md#getting-the-smallest-updates).
+
 ## Signatures
 
 Optional. `manifest.json.sig` holds the base64 of a 64-byte ECDSA P-256 / SHA-256 signature

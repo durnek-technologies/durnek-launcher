@@ -15,7 +15,9 @@ $19 export removes the badge and gives you a commercial licence.
 
 - **Small updates.** Big files are split into *chunks* by their content. When you change part of a
   2 GB file, players download the few chunks that changed, not 2 GB. Chunks are reused from the
-  old version of the file and from anywhere else in the install.
+  old version of the file and from anywhere else in the install. Works with any file format;
+  compressed or encrypted archives patch less well, see
+  [How patching works](docs/how-patching-works.md).
 - **Every byte is checked.** Each file and chunk is verified with SHA-256 (a fingerprint of its
   bytes) before it is used. A damaged or tampered download is never installed.
 - **Safe updates.** New files are built next to the old ones and only moved into place when all of
@@ -96,6 +98,7 @@ docs/                      architecture, formats, building, hosting
 
 ## Documentation
 
+- [How patching works](docs/how-patching-works.md) — plain-language overview, and how to get the smallest updates
 - [Architecture](docs/architecture.md) — how an update works, step by step
 - [Configuration](docs/configuration.md) — every `launcher.json` setting
 - [Theme format](docs/theme-format.md) — `launcher-theme.json` and `extensions.json`
