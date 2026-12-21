@@ -9,7 +9,7 @@ Design the look at **[launcher.mydurnek.com](https://launcher.mydurnek.com)**, d
 files into the `config` folder, point it at a folder on any web host, and ship it.
 
 **Free to design and ship.** Free launchers show a small "Powered by Durnek" badge. A one-time
-$49 export removes the badge and gives you a commercial licence.
+$19 export removes the badge and gives you a commercial licence.
 
 | Game style | Business style |
 | --- | --- |
@@ -109,7 +109,7 @@ Durnek Launcher is dual-licensed:
 
 - **[GNU AGPL-3.0](LICENSE)** for everyone — free, including free exports from the designer
   (these show a small "Powered by Durnek" badge), or
-- **[Commercial licence](COMMERCIAL-LICENSE.md)** for buyers of the $49 Designer + Launcher Export
+- **[Commercial licence](COMMERCIAL-LICENSE.md)** for buyers of the $19 Designer + Launcher Export
   at launcher.mydurnek.com: no badge, and you can ship it in closed-source products without the
   AGPL obligations.
 

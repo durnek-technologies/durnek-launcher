@@ -7,7 +7,7 @@ Durnek Launcher is dual-licensed by Durnek Technologies LLC:
    of your modified launcher to the people who use it. Designing and exporting on
    launcher.mydurnek.com is free; free exports come under this licence and show a small
    "Powered by Durnek" badge.
-2. **Commercial licence** — for people who bought the **Designer + Launcher Export ($49, one-time)**
+2. **Commercial licence** — for people who bought the **Designer + Launcher Export ($19, one-time)**
    at [launcher.mydurnek.com](https://launcher.mydurnek.com). It removes the badge.
 
 ## What the commercial licence covers
