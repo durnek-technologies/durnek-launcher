@@ -6,6 +6,11 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Patreon login (`"patreon": { "project": "…" }` in `launcher.json`): a **Log in with Patreon**
+  button; patrons get patrons-only channels on Durnek Hosting. The download token is only sent to
+  the hosting site over HTTPS. Players whose pledge ended keep what is installed.
+
 ## [1.0.0] - 2026-12-21
 
 First public release. Downloads: `DurnekLauncher-win-x64.zip` (self-contained, no .NET install

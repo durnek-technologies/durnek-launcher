@@ -72,6 +72,7 @@ public partial class MainWindow : Window, IExtensionHost
         _extensions = new ExtensionRunner(_bundle.InstallDirectory, this);
 
         BuildExtensionButtons();
+        SetUpPatreon();
         BuildServerRows();
         ApplyTheme(_bundle);
         LoadChannels();
@@ -136,6 +137,7 @@ public partial class MainWindow : Window, IExtensionHost
                 ProtectedPaths = _bundle.ProtectedPaths,
                 RollbackOnFailure = _bundle.RollbackOnFailure,
                 MaxParallelDownloads = _bundle.Config.MaxParallelDownloads,
+                Source = await DownloadSourceAsync(manifestUrl),
             });
             _engine.Progress += OnProgress;
 
@@ -464,6 +466,9 @@ public partial class MainWindow : Window, IExtensionHost
     private sealed class UserSettings
     {
         public string? Channel { get; set; }
+
+        /// <summary>Patreon login session id (revocable on the site; it is not a password).</summary>
+        public string? PatreonSession { get; set; }
     }
 
     #endregion

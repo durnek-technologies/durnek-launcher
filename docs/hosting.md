@@ -61,4 +61,31 @@ Set `manifestUrl` to a local path (`C:/MyGame/Releases/stable/manifest.json`) or
 
 ## Durnek Hosting
 
-launcher.mydurnek.com lists an optional hosted plan on R2; anything above works the same without it.
+Optional, part of the Durnek Creator subscription at launcher.mydurnek.com (50 GB, free downloads
+for players). In the Developer Portal: create a project, then pick the release folder that
+`durnek-patch build` wrote. Only chunks the project doesn't have yet are uploaded, and every piece
+is checked against its SHA-256 before it is stored. Your manifest URL is then:
+
+```
+https://launcher.mydurnek.com/r/<project>/<channel>/manifest.json
+```
+
+Put it in `manifestUrl` (and `channels`) in `config/launcher.json`. Manifests are stored byte for
+byte, so signed releases stay valid. Each channel only moves forward: publish a higher
+`--release` number to replace a release.
+
+### Patreon (patrons-only channels)
+
+Connect your Patreon campaign in the portal and choose which channels each tier unlocks. Those
+channels are then served only to logged-in patrons of those tiers. Add this to
+`config/launcher.json` so players see a **Log in with Patreon** button:
+
+```json
+"patreon": { "project": "<project>" }
+```
+
+The player approves in their browser; the launcher keeps a session and gets a short-lived download
+token on each start. Membership is re-checked with Patreon at most once an hour. If a pledge ends,
+what is installed keeps working, but new builds from patrons-only channels stop.
+
+Everything above (R2, S3, your own server) works the same without Durnek Hosting.

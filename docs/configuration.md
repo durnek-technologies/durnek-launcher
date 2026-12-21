@@ -38,6 +38,8 @@ file means "no updates, nothing to start". A working example: [examples/config/l
 | `license.verify` | `true` | Confirm `durnek-license.json` online at start-up. A confirmed `commercial` licence hides the small "Powered by Durnek" badge; free exports, unconfirmed licences and no licence file show it. |
 | `license.verifyUrl` | `https://launcher.mydurnek.com/api/license/verify` | Endpoint that answers `{ "valid": true \| false }`. |
 | `license.offlineGraceDays` | `30` | How long a confirmed licence is trusted offline. |
+| `patreon.project` | none | Durnek Hosting project name. Shows a **Log in with Patreon** button; patrons get the channels their tier unlocks. See [hosting.md](hosting.md#patreon-patrons-only-channels). |
+| `patreon.site` | `https://launcher.mydurnek.com` | The site that runs the login. |
 
 ## Renaming the launcher
 

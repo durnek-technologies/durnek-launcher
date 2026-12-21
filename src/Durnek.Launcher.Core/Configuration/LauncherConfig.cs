@@ -71,6 +71,9 @@ public sealed class LauncherConfig
 
     /// <summary>Licence check settings.</summary>
     public LicenseSettings License { get; set; } = new();
+
+    /// <summary>Optional Patreon login for builds hosted on Durnek Hosting (patrons-only channels).</summary>
+    public PatreonSettings? Patreon { get; set; }
 }
 
 /// <summary>The program the main button starts, and how.</summary>
@@ -106,6 +109,19 @@ public sealed class StatusCheck
     /// checks the manifest URL of the current channel.
     /// </summary>
     public string Target { get; set; } = "";
+}
+
+/// <summary>
+/// Patreon login: players press "Log in with Patreon" and get the channels their tier includes.
+/// Works with releases on Durnek Hosting (launcher.mydurnek.com/r/...).
+/// </summary>
+public sealed class PatreonSettings
+{
+    /// <summary>The Durnek Hosting project name (the part after /r/ in the manifest URL).</summary>
+    public string Project { get; set; } = "";
+
+    /// <summary>The Durnek site that runs the login.</summary>
+    public string Site { get; set; } = "https://launcher.mydurnek.com";
 }
 
 /// <summary>How the launcher checks <c>durnek-license.json</c>.</summary>
