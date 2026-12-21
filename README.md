@@ -73,6 +73,10 @@ Not shipping a game? Set `"style": "business"` in `launcher-theme.json` for a ca
 version, release notes and one Open button, without server status or big hero art.
 [See a screenshot](docs/images/launcher-business-style.png).
 
+Prefer framed panels? `"style": "hub"` gives a tabbed header, a framed hero card with your art and
+the update status, server and news cards, and a full-width Play bar.
+[See a screenshot](docs/images/launcher-hub-layout.png).
+
 ## How it pairs with launcher.mydurnek.com
 
 | Export file | What the launcher does with it |

@@ -71,6 +71,61 @@ public sealed class ConfigTests : IDisposable
         Assert.True(theme.SafetyConfig!.VerifyEd25519);
     }
 
+    [Theory]
+    [InlineData("game", false, false)]
+    [InlineData("hub", true, false)]
+    [InlineData("HUB", true, false)]
+    [InlineData("business", false, true)]
+    [InlineData(null, false, false)]
+    public void Theme_Style_PicksTheLayout(string? style, bool hub, bool business)
+    {
+        LauncherTheme theme = Json.Deserialize<LauncherTheme>(MinimalTheme(style is null ? "" : $"\"style\": \"{style.ToLowerInvariant()}\",", ""))!;
+        theme.Style = style;
+
+        Assert.Equal(hub, theme.IsHubStyle);
+        Assert.Equal(business, theme.IsBusinessStyle);
+        if (style is null || string.Equals(style, style.ToLowerInvariant(), StringComparison.Ordinal))
+            Assert.Empty(ThemeValidator.Validate(theme));
+    }
+
+    [Theory]
+    [InlineData("examples/themes/hub-theme.json", "hub")]
+    [InlineData("examples/themes/business-theme.json", "business")]
+    [InlineData("examples/config/launcher-theme.json", "game")]
+    public void ExampleThemes_Validate(string path, string style)
+    {
+        LauncherTheme theme = Json.Deserialize<LauncherTheme>(File.ReadAllText(RepoFile(path)))!;
+
+        Assert.Empty(ThemeValidator.Validate(theme));
+        Assert.Equal(style, theme.Style);
+    }
+
+    [Fact]
+    public void Theme_HubWithFooterText_Validates_AndLongFooterIsRejected()
+    {
+        LauncherTheme theme = Json.Deserialize<LauncherTheme>(MinimalTheme("\"style\": \"hub\",", "\"footerText\": \"My Studio. All rights reserved.\","))!;
+        Assert.True(theme.IsHubStyle);
+        Assert.Equal("My Studio. All rights reserved.", theme.FooterText);
+        Assert.Empty(ThemeValidator.Validate(theme));
+
+        theme.FooterText = new string('x', ThemeValidator.MaxFooterTextLength + 1);
+        Assert.Contains(ThemeValidator.Validate(theme), e => e.StartsWith("footerText", StringComparison.Ordinal));
+    }
+
+    private static string MinimalTheme(string style, string extra) => $$"""
+        {
+          "id": "t", "name": "Test", "tagline": "Hi.", "monogram": "T", "versionLabel": "Build 1",
+          {{style}} {{extra}}
+          "backgroundImage": "/images/bg.jpg",
+          "accentColor": "#A06BFF", "backgroundColor": "#14161C", "surfaceColor": "#1C2029",
+          "textColor": "#EEF1F6", "mutedTextColor": "#9AA4B2",
+          "borderRadius": 6, "surfaceOpacity": 0.9, "scrimOpacity": 0.5, "backgroundBlur": 0,
+          "fontPairing": "barlow", "buttonStyle": "solid", "playButtonLabel": "Play",
+          "shellSize": "classic", "newsPlacement": "bottom", "playAlignment": "right", "chromeStyle": "minimal",
+          "links": [], "news": []
+        }
+        """;
+
     [Fact]
     public void Theme_WithBadValues_IsRejected()
     {

@@ -105,6 +105,10 @@ public partial class MainWindow
         BuildLinks(theme);
         BuildNews(theme);
         BuildSidebar(bundle);
+
+        // Hub layout: moves the shared controls into its own panels (MainWindow.Hub.cs).
+        if (theme.IsHubStyle)
+            ApplyHubLayout(bundle);
     }
 
     // The button sits at the right (default) or left of the footer, or centered below the hero.

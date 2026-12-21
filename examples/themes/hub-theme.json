@@ -1,0 +1,87 @@
+{
+  "id": "example-hub",
+  "name": "Starfall",
+  "tagline": "A new season begins. Press Play when you're ready.",
+  "monogram": "SF",
+  "versionLabel": "Build 1.0.0",
+  "style": "hub",
+  "backgroundImage": "/images/background.jpg",
+  "accentColor": "#A06BFF",
+  "backgroundColor": "#14161C",
+  "surfaceColor": "#1E2129",
+  "textColor": "#EEF1F6",
+  "mutedTextColor": "#A3ACBB",
+  "borderRadius": 4,
+  "surfaceOpacity": 0.9,
+  "scrimOpacity": 0.55,
+  "backgroundBlur": 0,
+  "fontPairing": "barlow",
+  "buttonStyle": "solid",
+  "playButtonLabel": "Play",
+  "shellSize": "classic",
+  "newsPlacement": "bottom",
+  "playAlignment": "right",
+  "chromeStyle": "minimal",
+  "borderStyle": "hairline",
+  "sidebarLayout": "right",
+  "sidebarWidgets": {
+    "servers": true,
+    "account": false,
+    "patchNotes": true,
+    "community": false
+  },
+  "windowHeightMode": "standard",
+  "safetyConfig": {
+    "protectedPaths": [
+      "saves/"
+    ],
+    "verifyEd25519": false,
+    "rollbackOnFailure": true
+  },
+  "showPatchNotesTicker": false,
+  "showChannelSelector": true,
+  "links": [
+    {
+      "id": "l1",
+      "label": "Trailer",
+      "url": "https://example.com/trailer"
+    },
+    {
+      "id": "l2",
+      "label": "Discord",
+      "url": "https://example.com/discord"
+    },
+    {
+      "id": "l3",
+      "label": "Forums",
+      "url": "",
+      "soon": true
+    },
+    {
+      "id": "l4",
+      "label": "Wiki",
+      "url": "https://example.com/wiki"
+    }
+  ],
+  "news": [
+    {
+      "id": "n1",
+      "date": "20 Dec",
+      "title": "Winter update is live",
+      "summary": "New maps, balance changes and a smaller download thanks to chunked patching."
+    },
+    {
+      "id": "n2",
+      "date": "12 Dec",
+      "title": "Community server weekend",
+      "summary": "Join the event on our own servers this Saturday."
+    },
+    {
+      "id": "n3",
+      "date": "02 Dec",
+      "title": "Beta channel open",
+      "summary": "Switch to Beta in the top bar to try new features early."
+    }
+  ],
+  "footerText": "Starfall is an example game. Replace this line with your own copyright or community notice."
+}

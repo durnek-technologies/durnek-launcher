@@ -230,6 +230,7 @@ public partial class MainWindow : Window, IExtensionHost
         PlayButton.IsEnabled = !busy;
         RepairButton.Content = busy ? "Cancel" : "Repair";
         ChannelBox.IsEnabled = !busy;
+        UpdateHubStatus();
     }
 
     #endregion
@@ -410,6 +411,11 @@ public partial class MainWindow : Window, IExtensionHost
             (_, Ellipse light, TextBlock state) = _serverRows[i];
             light.Fill = (Brush)FindResource(results[i] ? "OkBrush" : "BadBrush");
             state.Text = results[i] ? "Online" : "Offline";
+            if (_hub)
+            {
+                state.Text = state.Text.ToUpperInvariant();
+                state.Foreground = light.Fill;
+            }
         }
     }
 

@@ -11,6 +11,7 @@
 <Window x:Class="Durnek.Launcher.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Durnek.Launcher.Controls"
         Title="Launcher" Width="960" Height="600"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen" UseLayoutRounding="True" SnapsToDevicePixels="True"
@@ -27,7 +28,7 @@
             </Image>
             <Rectangle x:Name="Scrim" Fill="{DynamicResource ScrimBrush}"/>
 
-            <Grid Margin="18,0,18,16">
+            <Grid x:Name="GameLayout" Margin="18,0,18,16">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -61,7 +62,7 @@
                     <!-- Links and header-tab extensions -->
                     <StackPanel x:Name="NavPanel" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-                    <ComboBox x:Name="ChannelBox" Grid.Column="2" Width="110" Height="28" Margin="0,0,10,0" VerticalAlignment="Center"
+                    <ComboBox x:Name="ChannelBox" Grid.Column="2" Style="{StaticResource ChannelCombo}" Width="110" Height="28" Margin="0,0,10,0" VerticalAlignment="Center"
                               Visibility="Collapsed" SelectionChanged="ChannelBox_SelectionChanged" ToolTip="Release channel"/>
 
                     <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
@@ -118,7 +119,7 @@
 
                         <ContentControl x:Name="PlaySlotLeft" Grid.Column="0" Margin="0,0,16,0"/>
 
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <StackPanel x:Name="StatusStack" Grid.Column="1" VerticalAlignment="Center">
                             <DockPanel>
                                 <TextBlock x:Name="EtaText" DockPanel.Dock="Right" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
                                 <TextBlock x:Name="StatusText" Text="Starting..." FontSize="13" TextTrimming="CharacterEllipsis"/>
@@ -143,6 +144,78 @@
 
                 <!-- The main button is moved into the left or right slot (or below the hero when centered) by ThemeApplier -->
                 <Button x:Name="PlayButton" Grid.Row="3" Visibility="Collapsed" Style="{StaticResource PrimarySolid}" Content="Launch" Click="PlayButton_Click"/>
+            </Grid>
+
+            <!--
+              Hub layout (theme "style": "hub"): tabbed header, a framed hero card with the background art,
+              status and three facts, servers and news cards on the right, a full-width play bar and a notice line.
+              MainWindow.Hub.cs moves the shared controls (header, status, progress, Repair, Play) into the slots below.
+            -->
+            <Grid x:Name="HubLayout" Visibility="Collapsed">
+                <DockPanel>
+                    <Border x:Name="HubHeaderBar" DockPanel.Dock="Top" Height="64" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="18,0,14,0"/>
+
+                    <Border x:Name="HubNoticeBar" DockPanel.Dock="Bottom" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="40,6,40,7" MinHeight="22">
+                        <Grid x:Name="HubNoticeGrid">
+                            <TextBlock x:Name="HubNoticeText" TextWrapping="Wrap" TextAlignment="Center" FontSize="9.5" LineHeight="13" Foreground="{DynamicResource MutedBrush}" Opacity="0.85"/>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="HubDock" DockPanel.Dock="Bottom" Height="92" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="18,0,14,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="HubStatusSlot" Grid.Column="0" VerticalAlignment="Center"/>
+                            <controls:ChamferBorder x:Name="HubRepairFrame" Grid.Column="1" Cut="10" Width="132" Height="50" Margin="16,0,0,0" BorderBrush="{DynamicResource LineBrush}"/>
+                            <controls:ChamferBorder x:Name="HubPlayFrame" Grid.Column="2" Cut="12" Width="200" Height="58" Margin="14,0,0,0"/>
+                        </Grid>
+                    </Border>
+
+                    <Grid Margin="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition x:Name="HubSideColumn" Width="250"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Hero card -->
+                        <controls:ChamferBorder x:Name="HubHero" Grid.Column="0" Cut="16" Margin="0,0,14,0" BorderBrush="{DynamicResource LineBrush}">
+                            <Grid ClipToBounds="True">
+                                <Image x:Name="HubHeroImage" Stretch="UniformToFill" HorizontalAlignment="Right"/>
+                                <Rectangle x:Name="HubHeroShade" IsHitTestVisible="False"/>
+                                <Rectangle x:Name="HubHeroStripes" IsHitTestVisible="False" Opacity="0.5"/>
+                                <Rectangle x:Name="HubHeroFade" IsHitTestVisible="False"/>
+
+                                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="26,18,26,0">
+                                    <TextBlock x:Name="HubTitle" FontFamily="{DynamicResource HeadingFont}" FontWeight="Bold" FontSize="46" TextTrimming="CharacterEllipsis"/>
+                                    <Rectangle x:Name="HubTitleBar" Width="56" Height="3" HorizontalAlignment="Left" Margin="2,4,0,0"/>
+                                    <Border x:Name="HubHeroButtonSlot" Margin="0,16,0,0" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="26,0,26,22" MaxWidth="560">
+                                    <TextBlock x:Name="HubEyebrow" FontFamily="{DynamicResource HeadingFont}" FontWeight="Bold" FontSize="13"/>
+                                    <TextBlock x:Name="HubHeadline" FontWeight="Bold" FontSize="26" Margin="0,2,0,8" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="HubText" FontSize="13" LineHeight="20" TextWrapping="Wrap" Width="330" HorizontalAlignment="Left" Foreground="{DynamicResource MutedBrush}"/>
+                                    <Grid x:Name="HubFacts" Width="450" HorizontalAlignment="Left" Margin="0,14,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="1.3*"/>
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+                        </controls:ChamferBorder>
+
+                        <!-- Right column: servers, news card, tools -->
+                        <StackPanel x:Name="HubSide" Grid.Column="1"/>
+                    </Grid>
+                </DockPanel>
+
+                <!-- Accent line on the top-left corner -->
+                <Rectangle x:Name="HubCornerLine" Width="140" Height="3" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False"/>
             </Grid>
         </Grid>
     </Border>

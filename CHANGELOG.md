@@ -7,10 +7,17 @@ All notable changes to this project are listed here. The format follows
 ## [Unreleased]
 
 ### Added
+- Hub layout (`"style": "hub"`): tabbed header, a framed hero card with the background art, the
+  update status and three facts, server and latest-news cards, a full-width Play bar and a notice
+  line (new optional theme field `footerText`). Example: `examples/themes/hub-theme.json`.
+- How patching works: `docs/how-patching-works.md`, with tips for the smallest updates.
 - Free tier: launchers without a confirmed commercial licence show a small "Powered by Durnek"
   badge (links to launcher.mydurnek.com, never blocks anything). The licence file and the verify
   endpoint now carry a signed `tier` (`free` or `commercial`); older files without a tier count as
   commercial.
+
+### Fixed
+- The release channel picker is dark to match the window (it was the default white Windows box).
 
 ## [1.0.0] - 2026-12-20
 

@@ -7,13 +7,15 @@ shown instead); an extension that fails is skipped on its own.
 
 ## `launcher-theme.json`
 
-Example: [examples/config/launcher-theme.json](../examples/config/launcher-theme.json) (game) and
+Examples: [examples/config/launcher-theme.json](../examples/config/launcher-theme.json) (game),
+[examples/themes/hub-theme.json](../examples/themes/hub-theme.json) (hub) and
 [examples/themes/business-theme.json](../examples/themes/business-theme.json) (business).
 
 | Field | Required | Values | Used for |
 | --- | --- | --- | --- |
 | `id`, `name`, `tagline`, `monogram`, `versionLabel`, `playButtonLabel` | yes | non-empty text | Header, hero, logo badge, main button. |
-| `style` | no | `game` (default) \| `business` | Game: hero art, news cards, server status, community card. Business: calmer background, release notes on the side, About card, no server status. |
+| `style` | no | `game` (default) \| `hub` \| `business` | Game: hero art, news cards, server status, community card. Hub: tabbed header, a framed hero card with the background art, status and three facts (version, channel, latest news), servers and latest-news cards, a full-width Play bar and a notice line ([screenshot](images/launcher-hub-layout.png)). Business: calmer background, release notes on the side, About card, no server status. |
+| `footerText` | no | text, up to 240 characters | Hub layout: the notice line at the bottom (copyright, trademark or community note). |
 | `backgroundImage` | yes | `/images/x.jpg` (looked up in the config folder), `https://…`, `data:image/png;base64,…` | Window background. SVG is not supported by WPF and is skipped. |
 | `accentColor`, `backgroundColor`, `surfaceColor`, `textColor`, `mutedTextColor` | yes | `#RRGGBB` | Colors. Button text is dark or light automatically for contrast. |
 | `borderRadius` | yes | 0–24 | Corners of cards and buttons. |

@@ -27,10 +27,14 @@ public sealed class LauncherTheme
     public string VersionLabel { get; set; } = "";
 
     /// <summary>
-    /// "game" (rich layout: hero art, news, server status) or "business" (clean layout: name,
-    /// version, release notes and one button). Missing means "game".
+    /// "game" (rich layout: hero art, news, server status), "hub" (panel layout: tabbed header,
+    /// framed hero card with status and facts, servers and news cards, full-width play bar) or
+    /// "business" (clean layout: name, version, release notes and one button). Missing means "game".
     /// </summary>
     public string? Style { get; set; }
+
+    /// <summary>Optional one-line notice under the hub layout (copyright, trademark or fan-project note).</summary>
+    public string? FooterText { get; set; }
 
     /// <summary>Background image: a path relative to the config folder ("/images/bg.jpg" or "images/bg.jpg"), an https URL, or a data:image URL.</summary>
     public string BackgroundImage { get; set; } = "";
@@ -99,6 +103,9 @@ public sealed class LauncherTheme
 
     /// <summary>True for the clean business layout.</summary>
     public bool IsBusinessStyle => string.Equals(Style, "business", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>True for the hub (panel) layout.</summary>
+    public bool IsHubStyle => string.Equals(Style, "hub", StringComparison.OrdinalIgnoreCase);
 }
 
 /// <summary>Header link.</summary>
@@ -173,7 +180,10 @@ public static partial class ThemeValidator
     private static readonly string[] s_newsPlacements = ["bottom", "right", "hidden"];
     private static readonly string[] s_playAlignments = ["right", "left", "center"];
     private static readonly string[] s_chromeStyles = ["frameless", "minimal", "classic"];
-    private static readonly string[] s_styles = ["game", "business"];
+    private static readonly string[] s_styles = ["game", "hub", "business"];
+
+    /// <summary>Longest footerText accepted, the same as the website.</summary>
+    public const int MaxFooterTextLength = 240;
 
     /// <summary>True when <paramref name="value"/> is a #RRGGBB color.</summary>
     public static bool IsHexColor(string? value) => value is not null && HexColor().IsMatch(value);
@@ -223,6 +233,9 @@ public static partial class ThemeValidator
         CheckOneOf(theme.ChromeStyle, s_chromeStyles, "chromeStyle", errors);
         if (theme.Style is not null)
             CheckOneOf(theme.Style, s_styles, "style", errors);
+
+        if (theme.FooterText is { Length: > MaxFooterTextLength })
+            errors.Add($"footerText must be at most {MaxFooterTextLength} characters.");
 
         if (!IsSafeImageSource(theme.BackgroundImage))
             errors.Add("backgroundImage must be a local path, https URL, or uploaded image data URL.");
