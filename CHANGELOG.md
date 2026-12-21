@@ -6,7 +6,16 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-21
+
+Downloads: `DurnekLauncher-win-x64.zip` (self-contained, no .NET install needed) and
+`durnek-patch-win-x64.zip`. Not code-signed yet: if Windows SmartScreen warns, choose More info →
+Run anyway.
+
 ### Added
+- Durnek Hosting support: releases uploaded at launcher.mydurnek.com are served from
+  `https://launcher.mydurnek.com/r/<project>/<channel>/manifest.json`; put that in `manifestUrl`.
+  See `docs/hosting.md`.
 - Patreon login (`"patreon": { "project": "…" }` in `launcher.json`): a **Log in with Patreon**
   button; patrons get patrons-only channels on Durnek Hosting. The download token is only sent to
   the hosting site over HTTPS. Players whose pledge ended keep what is installed.

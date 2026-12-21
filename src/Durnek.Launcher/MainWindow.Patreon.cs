@@ -92,7 +92,7 @@ public partial class MainWindow
                 _patronName = access!.Patron;
                 UpdatePatreonButton();
                 HttpClient client = new(new BearerForHostHandler(manifestUri.Host, access.Token)) { Timeout = TimeSpan.FromMinutes(30) };
-                client.DefaultRequestHeaders.UserAgent.ParseAdd("DurnekLauncher/1.0");
+                client.DefaultRequestHeaders.UserAgent.ParseAdd("DurnekLauncher/1.1");
                 return new PatchSource(client);
             case PatreonTokenState.Ended:
                 settings.PatreonSession = null;

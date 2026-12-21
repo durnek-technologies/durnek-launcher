@@ -84,7 +84,7 @@ public sealed class PatchSource : IPatchSource
     private static HttpClient CreateClient()
     {
         HttpClient client = new() { Timeout = TimeSpan.FromMinutes(30) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("DurnekLauncher/1.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("DurnekLauncher/1.1");
         return client;
     }
 
