@@ -210,7 +210,7 @@
                         </controls:ChamferBorder>
 
                         <!-- Right column: servers, news card, tools -->
-                        <StackPanel x:Name="HubSide" Grid.Column="1"/>
+                        <Grid x:Name="HubSide" Grid.Column="1"/>
                     </Grid>
                 </DockPanel>
 

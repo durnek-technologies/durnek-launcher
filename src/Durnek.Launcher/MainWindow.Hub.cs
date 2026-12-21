@@ -204,6 +204,11 @@ public partial class MainWindow
     private void BuildHubSide(LauncherTheme theme, Color accent, Color accent2, Color surface, Brush gradient)
     {
         HubSide.Children.Clear();
+        HubSide.RowDefinitions.Clear();
+        // Cards stack top to bottom; the news card takes what is left and clips its summary, so the
+        // column never runs past the hero card however many cards there are.
+        List<(Border Card, bool Flexible)> cards = [];
+        bool hasTools = _sidebarExtensions.Children.Count > 0;
         SidebarWidgetConfig widgets = theme.SidebarWidgets ?? new SidebarWidgetConfig();
         Brush cardBg = Frozen(new SolidColorBrush(WithAlpha(surface, (byte)(Math.Clamp(theme.SurfaceOpacity, 0.6, 1) * 255))));
 
@@ -247,7 +252,7 @@ public partial class MainWindow
                 state.FontSize = 13;
                 state.Text = "CHECKING";
             }
-            HubSide.Children.Add(Card(panel));
+            cards.Add((Card(panel), false));
         }
 
         // Latest news, with a link button (the second working link, or the first).
@@ -283,13 +288,18 @@ public partial class MainWindow
 
             StackPanel body = new();
             body.Children.Add(new TextBlock { Text = latest.Title, FontWeight = FontWeights.SemiBold, FontSize = 12.5, TextWrapping = TextWrapping.Wrap });
-            body.Children.Add(new TextBlock { Text = latest.Summary, FontSize = 12, LineHeight = 17, Foreground = (Brush)Resources["MutedBrush"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0), MaxHeight = 51, TextTrimming = TextTrimming.WordEllipsis });
+            // With a Tools card below there is no room for the summary: the title and button stay.
+            if (!hasTools)
+                body.Children.Add(new TextBlock { Text = latest.Summary, FontSize = 12, LineHeight = 17, Foreground = (Brush)Resources["MutedBrush"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0), MaxHeight = 51, TextTrimming = TextTrimming.WordEllipsis });
             panel.Children.Add(body);
 
             RadialGradientBrush glow = new() { Center = new Point(0.5, 0), GradientOrigin = new Point(0.5, 0), RadiusX = 0.9, RadiusY = 0.75 };
             glow.GradientStops.Add(new GradientStop(WithAlpha(accent2, 0x30), 0));
             glow.GradientStops.Add(new GradientStop(WithAlpha(surface, (byte)(Math.Clamp(theme.SurfaceOpacity, 0.6, 1) * 255)), 1));
-            HubSide.Children.Add(Card(panel, Frozen(glow)));
+            Border newsCard = Card(panel, Frozen(glow));
+            newsCard.VerticalAlignment = VerticalAlignment.Top;
+            newsCard.ClipToBounds = true;
+            cards.Add((newsCard, true));
         }
 
         // Sidebar extensions.
@@ -301,8 +311,20 @@ public partial class MainWindow
             title.Margin = new Thickness(0, 0, 0, 8);
             panel.Children.Add(title);
             panel.Children.Add(_sidebarExtensions);
-            HubSide.Children.Add(Card(panel));
+            cards.Add((Card(panel), false));
         }
+
+        for (int i = 0; i < cards.Count; i++)
+        {
+            (Border card, bool flexible) = cards[i];
+            HubSide.RowDefinitions.Add(new RowDefinition { Height = flexible ? new GridLength(1, GridUnitType.Star) : GridLength.Auto });
+            if (i == cards.Count - 1)
+                card.Margin = new Thickness(0);
+            Grid.SetRow(card, i);
+            HubSide.Children.Add(card);
+        }
+        if (!cards.Any(c => c.Flexible))
+            HubSide.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
         if (theme.SidebarLayout == "compact" || HubSide.Children.Count == 0)
         {
