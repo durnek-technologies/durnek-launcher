@@ -28,7 +28,7 @@ public sealed class LicenseFile
     public string Terms { get; set; } = "";
     /// <summary>
     /// "free" (free export: AGPL-3.0, the launcher shows a "Powered by Durnek" badge) or
-    /// "commercial" ($49 export: no badge). Files from before tiers existed have none and were all paid.
+    /// "commercial" (paid export: no badge). Files from before tiers existed have none and were all paid.
     /// </summary>
     public string? Tier { get; set; }
     /// <summary>True when the file claims the commercial tier (or predates tiers).</summary>
