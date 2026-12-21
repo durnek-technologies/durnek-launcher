@@ -5,6 +5,10 @@ what changed.
 
 ![Durnek Launcher: hero art, news cards, server status, community links and a Play button](docs/images/launcher-game-style.png)
 
+**Download:** [latest release](https://github.com/durnek-technologies/durnek-launcher/releases/latest):
+`DurnekLauncher-win-x64.zip` (the launcher, no .NET install needed) and `durnek-patch-win-x64.zip`
+(the release tool). Not code-signed yet: if Windows SmartScreen warns, choose More info → Run anyway.
+
 Design the look at **[launcher.mydurnek.com](https://launcher.mydurnek.com)**, drop the exported
 files into the `config` folder, point it at a folder on any web host, and ship it.
 

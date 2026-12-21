@@ -6,6 +6,13 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-21
+
+First public release. Downloads: `DurnekLauncher-win-x64.zip` (self-contained, no .NET install
+needed) and `durnek-patch-win-x64.zip`. The exe is not code-signed yet, so Windows SmartScreen may
+warn on first run (More info → Run anyway). Rewritten as a standalone, theme-driven launcher from an
+earlier single-game launcher.
+
 ### Added
 - Hub layout (`"style": "hub"`): tabbed header, a framed hero card with the background art, the
   update status and three facts, server and latest-news cards, a full-width Play bar and a notice
@@ -15,15 +22,6 @@ All notable changes to this project are listed here. The format follows
   badge (links to launcher.mydurnek.com, never blocks anything). The licence file and the verify
   endpoint now carry a signed `tier` (`free` or `commercial`); older files without a tier count as
   commercial.
-
-### Fixed
-- The release channel picker is dark to match the window (it was the default white Windows box).
-
-## [1.0.0] - 2026-12-20
-
-First standalone release as Durnek Launcher, rewritten from an earlier single-game launcher.
-
-### Added
 - Theme-driven WPF launcher that reads `launcher-theme.json`, `extensions.json` and
   `durnek-license.json` exported by launcher.mydurnek.com.
 - Game and business styles (`"style": "game" | "business"`).
@@ -38,6 +36,9 @@ First standalone release as Durnek Launcher, rewritten from an earlier single-ga
 - Safe extension runner: open_url, launch_exe, clear_folder, toggle_flag, run_script.
 - `durnek-patch` tool: build, keygen, sign, verify.
 - xUnit tests, documentation, examples.
+
+### Fixed
+- The release channel picker is dark to match the window (it was the default white Windows box).
 
 ### Changed
 - Targets .NET 10 (LTS). No third-party runtime dependencies.
