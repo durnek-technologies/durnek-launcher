@@ -3,18 +3,13 @@
 A branded Windows launcher that keeps your game, mod pack or app up to date — and only downloads
 what changed.
 
-![Game style](docs/images/launcher-game-style.png)
+![Durnek Launcher: hero art, news cards, server status, community links and a Play button](docs/images/launcher-game-style.png)
 
 Design the look at **[launcher.mydurnek.com](https://launcher.mydurnek.com)**, drop the exported
 files into the `config` folder, point it at a folder on any web host, and ship it.
 
 **Free to design and ship.** Free launchers show a small "Powered by Durnek" badge. A one-time
 $19 export removes the badge and gives you a commercial licence.
-
-| Game style | Business style |
-| --- | --- |
-| Hero art, news cards, server status, community links, Play button | Name, version, release notes and one Open button |
-| ![](docs/images/launcher-game-style.png) | ![](docs/images/launcher-business-style.png) |
 
 ## Features
 
@@ -69,6 +64,12 @@ dotnet test
 
 To try it without a web host, set `"manifestUrl"` to the full path of
 `examples/patch-server/manifest.json` — a small sample release built from `examples/sample-app`.
+
+### Also: a simpler style for apps and tools
+
+Not shipping a game? Set `"style": "business"` in `launcher-theme.json` for a calmer window: name,
+version, release notes and one Open button, without server status or big hero art.
+[See a screenshot](docs/images/launcher-business-style.png).
 
 ## How it pairs with launcher.mydurnek.com
 
